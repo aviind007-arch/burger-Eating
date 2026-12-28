@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <div id="player"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    function onYouTubeIframeAPIReady() {
+      new YT.Player('player', {
+        width: 560,
+        height: 315,
+        videoId: 'u-j2OogHjdg',
+        playerVars: { autoplay: 1, mute: 1, playsinline: 1 },
+        events: {
+          onReady: (e) => {
+            e.target.mute();
+            e.target.playVideo();
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.ENDED) {
+              e.target.seekTo(0);
+              e.target.playVideo();
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
